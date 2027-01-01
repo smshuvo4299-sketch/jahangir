@@ -4,12 +4,325 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Official Portfolio of MD JAHANGIR ALAM">
 <title>MD JAHANGIR ALAM | Portfolio</title>
 
-<link rel="stylesheet" href="./style.css">
-
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #080914;
+  color: white;
+  font-family: Poppins, 'Hind Siliguri', sans-serif;
+  line-height: 1.7;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size: 45px 45px;
+}
+
+a { text-decoration: none; color: inherit; }
+
+header {
+  height: 70px;
+  padding: 0 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #0b0b18;
+  border-bottom: 1px solid #292838;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.logo span, .red-text { color: #ed1028; }
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  font-size: 12px;
+  color: #ddd;
+}
+
+nav a:hover { color: #ed1028; }
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 90vh;
+  padding: 65px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  background:
+    radial-gradient(circle at 95% 5%,rgba(130,0,25,.4),transparent 35%),
+    radial-gradient(circle at 5% 95%,rgba(0,40,120,.25),transparent 35%);
+}
+
+.hero-text { max-width: 650px; }
+
+.hello {
+  display: inline-block;
+  background: #202030;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 12px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(35px,5vw,58px);
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.hero h2 {
+  font-size: 24px;
+  margin: 17px 0;
+  color: white;
+  min-height: 40px;
+}
+
+.hero p {
+  color: #c5c5d0;
+  font-size: 14px;
+  margin-bottom: 13px;
+}
+
+.bangla {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-size: 16px !important;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 11px 24px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.red {
+  background: #ed1028;
+  border: 1px solid #ed1028;
+}
+
+.red:hover {
+  background: #ff3045;
+  transform: translateY(-3px);
+}
+
+.outline { border: 1px solid white; }
+
+.outline:hover {
+  background: white;
+  color: #080914;
+}
+
+.profile-card {
+  width: 340px;
+  flex-shrink: 0;
+  padding: 23px;
+  background: #232030;
+  border: 1px solid #373344;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,.4);
+}
+
+.my-photo {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  object-position: center 35%;
+  border-radius: 18px;
+  display: block;
+}
+
+.available {
+  display: inline-block;
+  background: #102522;
+  border-radius: 25px;
+  padding: 8px 14px;
+  font-size: 11px;
+  margin-top: 15px;
+}
+
+.available span {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: #00ee80;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.section { padding: 85px 8% 35px; }
+
+.heading {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.heading small {
+  color: #aaaabb;
+  letter-spacing: 3px;
+  font-size: 10px;
+}
+
+.heading h2 { font-size: 34px; margin-top: 5px; }
+
+.heading h2 span, footer span { color: #ed1028; }
+
+.panel, .card, .contact-box {
+  background: #1c1b2b;
+  border: 1px solid #343144;
+  padding: 28px;
+  border-radius: 20px;
+}
+
+.panel h3, .card h3, .contact-box h3 { margin-bottom: 12px; }
+
+.panel p, .card p, .contact-box p {
+  color: #c1c1ce;
+  font-size: 14px;
+}
+
+.panel .bangla { margin-top: 12px; }
+
+.experience-box {
+  max-width: 750px;
+  margin: auto;
+  border-left: 4px solid #ed1028;
+}
+
+.date { color: #ed1028; font-size: 12px; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.card { transition: .3s; }
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #ed1028;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 17px;
+}
+
+.contact-box {
+  max-width: 650px;
+  margin: auto;
+  text-align: center;
+}
+
+.contact-box p { margin: 10px 0; }
+
+.contact-box .btn { margin-top: 20px; }
+
+footer {
+  margin-top: 80px;
+  padding: 30px 8%;
+  text-align: center;
+  background: #10101c;
+  border-top: 1px solid #292838;
+}
+
+footer p { color: #999; font-size: 12px; }
+
+@media(max-width:900px) {
+  nav { gap: 10px; }
+  nav a { font-size: 10px; }
+}
+
+@media(max-width:700px) {
+  header { height: 65px; }
+
+  .menu-btn { display: block; }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: #151523;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav.show { display: flex; }
+  nav a { font-size: 14px; }
+
+  .hero {
+    min-height: auto;
+    flex-direction: column;
+    text-align: center;
+    padding: 60px 6%;
+  }
+
+  .buttons { justify-content: center; }
+
+  .profile-card { width: min(100%,340px); }
+
+  .cards { grid-template-columns: 1fr; }
+
+  .gallery { grid-template-columns: 1fr 1fr; }
+
+  .gallery img { height: 150px; }
+
+  .section { padding-left: 6%; padding-right: 6%; }
+
+  .heading h2 { font-size: 28px; }
+}
+</style>
 </head>
 
 <body>
@@ -17,7 +330,7 @@
 <header>
   <a href="#home" class="logo">MD JAHANGIR <span>ALAM</span></a>
 
-  <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+  <button class="menu-btn" id="menuBtn">☰</button>
 
   <nav id="nav">
     <a href="#home">Home</a>
@@ -37,7 +350,7 @@
   <div class="hero-text">
     <span class="hello">Assalamu Alaikum!</span>
 
-    <h1>Hi, I'm <span>MD JAHANGIR ALAM</span></h1>
+    <h1>Hi, I'm <span class="red-text">MD JAHANGIR ALAM</span></h1>
 
     <h2 id="typing">Banking Professional</h2>
 
@@ -60,11 +373,9 @@
   </div>
 
   <div class="profile-card">
-    <img
-      src="./profile-jahangir.webp"
-      alt="MD JAHANGIR ALAM"
-      class="my-photo"
-    >
+    <img src="./profile-jahangir.webp"
+         alt="MD JAHANGIR ALAM"
+         class="my-photo">
 
     <div class="available">
       <span></span> Available for collaboration
@@ -81,14 +392,12 @@
 
   <div class="panel">
     <h3>Who Am I?</h3>
-
     <p>
       Hello! I am MD Jahangir Alam. I am interested in
       banking, technology, digital services and
       professional development. I enjoy learning new
       skills and creating meaningful solutions.
     </p>
-
     <p class="bangla">
       আমি একজন পরিশ্রমী ও দায়িত্বশীল মানুষ।
       নতুন কিছু শিখতে, প্রযুক্তি নিয়ে কাজ করতে
@@ -107,7 +416,7 @@
     <span class="date">Professional Experience</span>
     <h3>Your Job Title</h3>
     <h4>Organization Name</h4>
-    <p>এখানে তোমার চাকরির পদবি, প্রতিষ্ঠানের নাম ও কাজের অভিজ্ঞতা লিখবে।</p>
+    <p>এখানে তোমার চাকরির অভিজ্ঞতা লিখবে।</p>
   </div>
 </section>
 
@@ -122,12 +431,10 @@
       <h3>Project 01</h3>
       <p>Personal Portfolio Website</p>
     </div>
-
     <div class="card">
       <h3>Project 02</h3>
       <p>Digital Banking Solutions</p>
     </div>
-
     <div class="card">
       <h3>Project 03</h3>
       <p>Web Development Project</p>
@@ -146,12 +453,10 @@
       <h3>Achievement 01</h3>
       <p>Add your awards and certificates here.</p>
     </div>
-
     <div class="card">
       <h3>Achievement 02</h3>
       <p>Add your professional achievements here.</p>
     </div>
-
     <div class="card">
       <h3>Achievement 03</h3>
       <p>Add your success stories here.</p>
@@ -166,9 +471,9 @@
   </div>
 
   <div class="gallery">
-    <img src="./profile-jahangir.webp" alt="MD JAHANGIR ALAM">
-    <img src="./profile-jahangir.webp" alt="MD JAHANGIR ALAM">
-    <img src="./profile-jahangir.webp" alt="MD JAHANGIR ALAM">
+    <img src="./profile-jahangir.webp" alt="Jahangir Alam">
+    <img src="./profile-jahangir.webp" alt="Jahangir Alam">
+    <img src="./profile-jahangir.webp" alt="Jahangir Alam">
   </div>
 </section>
 
@@ -181,10 +486,9 @@
   <div class="contact-box">
     <h3>Let's Work Together!</h3>
     <p>Feel free to contact me for professional opportunities.</p>
-    <p>Email: your-allahardan345@gmail.com</p>
-    <p>Phone: +8801518962820</p>
-
-    <a href="mailto:your-allahardan345@gmail" class="btn red">
+    <p>Email: your-email@gmail.com</p>
+    <p>Phone: +8801XXXXXXXXX</p>
+    <a href="mailto:your-email@gmail.com" class="btn red">
       Send Email
     </a>
   </div>
@@ -197,7 +501,65 @@
   <p>© <span id="year"></span> MD JAHANGIR ALAM. All Rights Reserved.</p>
 </footer>
 
-<script src="./script.js"></script>
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const nav = document.getElementById("nav");
+
+menuBtn.addEventListener("click", function() {
+  nav.classList.toggle("show");
+});
+
+document.querySelectorAll("nav a").forEach(function(link) {
+  link.addEventListener("click", function() {
+    nav.classList.remove("show");
+  });
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+const typingText = document.getElementById("typing");
+
+const words = [
+  "Banking Professional",
+  "Technology Enthusiast",
+  "Digital Innovator",
+  "Lifelong Learner"
+];
+
+let wordIndex = 0;
+let letterIndex = 0;
+let deleting = false;
+
+function typingAnimation() {
+  const currentWord = words[wordIndex];
+
+  typingText.textContent =
+    currentWord.substring(0, letterIndex);
+
+  if (!deleting) {
+    letterIndex++;
+
+    if (letterIndex > currentWord.length) {
+      deleting = true;
+      setTimeout(typingAnimation, 1200);
+      return;
+    }
+  } else {
+    letterIndex--;
+
+    if (letterIndex < 0) {
+      deleting = false;
+      letterIndex = 0;
+      wordIndex = (wordIndex + 1) % words.length;
+    }
+  }
+
+  setTimeout(typingAnimation, deleting ? 45 : 90);
+}
+
+typingAnimation();
+</script>
 
 </body>
 </html>
