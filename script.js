@@ -7,14 +7,14 @@ menuBtn.addEventListener("click", function() {
   nav.classList.toggle("show");
 });
 
-// Menu close after clicking
+// Close menu after clicking
 document.querySelectorAll("nav a").forEach(function(link) {
   link.addEventListener("click", function() {
     nav.classList.remove("show");
   });
 });
 
-// Automatic year
+// Automatic Year
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
@@ -24,8 +24,8 @@ const typingText = document.getElementById("typing");
 const words = [
   "Banking Professional",
   "Technology Enthusiast",
-  "Web Developer",
-  "Digital Innovator"
+  "Digital Innovator",
+  "Lifelong Learner"
 ];
 
 let wordIndex = 0;
@@ -33,12 +33,14 @@ let letterIndex = 0;
 let deleting = false;
 
 function typingAnimation() {
+
   const currentWord = words[wordIndex];
 
   typingText.textContent =
     currentWord.substring(0, letterIndex);
 
   if (!deleting) {
+
     letterIndex++;
 
     if (letterIndex > currentWord.length) {
@@ -46,7 +48,9 @@ function typingAnimation() {
       setTimeout(typingAnimation, 1200);
       return;
     }
+
   } else {
+
     letterIndex--;
 
     if (letterIndex < 0) {
@@ -56,7 +60,10 @@ function typingAnimation() {
     }
   }
 
-  setTimeout(typingAnimation, deleting ? 45 : 90);
+  setTimeout(
+    typingAnimation,
+    deleting ? 45 : 90
+  );
 }
 
 typingAnimation();
