@@ -2,14 +2,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Official Portfolio of MD JAHANGIR ALAM">
-  <title>MD JAHANGIR ALAM | Official Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MD JAHANGIR ALAM Official Portfolio">
+<title>MD JAHANGIR ALAM | Portfolio</title>
 
-  <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="./style.css">
 
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -17,7 +17,7 @@
 <header>
   <a href="#home" class="logo">MD JAHANGIR <span>ALAM</span></a>
 
-  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
 
   <nav id="nav">
     <a href="#home">Home</a>
@@ -60,7 +60,16 @@
   </div>
 
   <div class="profile-card">
-    <img src="./profile.jpg" alt="MD JAHANGIR ALAM">
+    <img
+      src="./profile.webp"
+      alt="MD JAHANGIR ALAM"
+      class="my-photo"
+      onerror="this.alt='ছবি পাওয়া যায়নি: profile.webp'; this.style.display='none'; document.getElementById('photoError').style.display='block';"
+    >
+    <p id="photoError" class="photo-error" style="display:none">
+      profile.webp ফাইলটি GitHub-এ আপলোড করো।
+    </p>
+
     <div class="available">
       <span></span> Available for collaboration
     </div>
@@ -82,7 +91,6 @@
       professional development. I enjoy learning new
       skills and creating meaningful solutions.
     </p>
-
     <p class="bangla">
       আমি একজন পরিশ্রমী ও দায়িত্বশীল মানুষ।
       নতুন কিছু শিখতে, প্রযুক্তি নিয়ে কাজ করতে
@@ -98,10 +106,10 @@
   </div>
 
   <div class="panel experience-box">
-    <span class="date">Your Working Period</span>
+    <span class="date">Professional Experience</span>
     <h3>Your Job Title</h3>
     <h4>Organization Name</h4>
-    <p>এখানে তোমার চাকরির অভিজ্ঞতা লিখবে।</p>
+    <p>এখানে তোমার চাকরির পদবি, প্রতিষ্ঠানের নাম ও কাজের অভিজ্ঞতা লিখবে।</p>
   </div>
 </section>
 
@@ -116,12 +124,10 @@
       <h3>Project 01</h3>
       <p>Personal Portfolio Website</p>
     </div>
-
     <div class="card">
       <h3>Project 02</h3>
       <p>Digital Banking Solutions</p>
     </div>
-
     <div class="card">
       <h3>Project 03</h3>
       <p>Web Development Project</p>
@@ -140,12 +146,10 @@
       <h3>Achievement 01</h3>
       <p>Add your awards and certificates here.</p>
     </div>
-
     <div class="card">
       <h3>Achievement 02</h3>
       <p>Add your professional achievements here.</p>
     </div>
-
     <div class="card">
       <h3>Achievement 03</h3>
       <p>Add your success stories here.</p>
@@ -160,9 +164,9 @@
   </div>
 
   <div class="gallery">
-    <img src="./profile.jpg" alt="Jahangir Alam photo">
-    <img src="./profile.jpg" alt="Jahangir Alam photo">
-    <img src="./profile.jpg" alt="Jahangir Alam photo">
+    <img src="./profile.webp" alt="MD Jahangir Alam photo">
+    <img src="./profile.webp" alt="MD Jahangir Alam photo">
+    <img src="./profile.webp" alt="MD Jahangir Alam photo">
   </div>
 </section>
 
@@ -177,9 +181,7 @@
     <p>Feel free to contact me for professional opportunities.</p>
     <p>Email: your-email@gmail.com</p>
     <p>Phone: +8801XXXXXXXXX</p>
-    <a href="mailto:your-email@gmail.com" class="btn red">
-      Send Email
-    </a>
+    <a href="mailto:your-email@gmail.com" class="btn red">Send Email</a>
   </div>
 </section>
 
@@ -190,7 +192,7 @@
   <p>© <span id="year"></span> MD JAHANGIR ALAM. All Rights Reserved.</p>
 </footer>
 
-<script src="script.js"></script>
+<script src="./script.js"></script>
 
 </body>
 </html>
