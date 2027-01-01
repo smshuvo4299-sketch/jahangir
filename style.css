@@ -41,7 +41,7 @@ header {
 }
 
 .logo {
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 800;
   white-space: nowrap;
 }
@@ -160,7 +160,7 @@ nav a:hover {
   color: #080914;
 }
 
-/* Profile Photo */
+/* Profile photo */
 
 .profile-card {
   width: 340px;
@@ -178,13 +178,19 @@ nav a:hover {
   transform: translateY(-6px);
 }
 
-.profile-card img {
+.my-photo {
   width: 100%;
   height: 300px;
+  display: block;
   object-fit: cover;
   object-position: center 35%;
   border-radius: 18px;
-  display: block;
+}
+
+.photo-error {
+  padding: 40px 10px;
+  color: #ff6979;
+  font-size: 13px;
 }
 
 .available {
@@ -265,12 +271,7 @@ nav a:hover {
   font-size: 12px;
 }
 
-.experience-box h4 {
-  color: #bbb;
-  margin-bottom: 10px;
-}
-
-/* Projects and Achievements */
+/* Cards */
 
 .cards {
   display: grid;
@@ -295,6 +296,7 @@ nav a:hover {
   width: 100%;
   height: 220px;
   object-fit: cover;
+  object-position: center;
   border-radius: 17px;
   border: 1px solid #383547;
 }
@@ -334,7 +336,7 @@ footer p {
   font-size: 12px;
 }
 
-/* Responsive */
+/* Mobile responsive */
 
 @media(max-width:900px) {
   nav {
