@@ -1,5 +1,5 @@
 
-// Mobile Menu
+// Mobile menu
 const menuBtn = document.getElementById("menuBtn");
 const nav = document.getElementById("nav");
 
@@ -7,18 +7,18 @@ menuBtn.addEventListener("click", function() {
   nav.classList.toggle("show");
 });
 
-// Close menu after clicking
+// Close menu after clicking a link
 document.querySelectorAll("nav a").forEach(function(link) {
   link.addEventListener("click", function() {
     nav.classList.remove("show");
   });
 });
 
-// Automatic Year
+// Automatic copyright year
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
-// Typing Animation
+// Typing animation
 const typingText = document.getElementById("typing");
 
 const words = [
@@ -40,7 +40,6 @@ function typingAnimation() {
     currentWord.substring(0, letterIndex);
 
   if (!deleting) {
-
     letterIndex++;
 
     if (letterIndex > currentWord.length) {
@@ -50,7 +49,6 @@ function typingAnimation() {
     }
 
   } else {
-
     letterIndex--;
 
     if (letterIndex < 0) {
