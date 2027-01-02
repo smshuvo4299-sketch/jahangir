@@ -74,7 +74,7 @@
     </div>
     <div class="visitor-counter-widget" aria-live="polite">
       <img
-        src="https://counterapi.com/counter.svg?ns=smshuvo4299-sketch.github.io&amp;action=view&amp;key=jahangir-main-site&amp;label=visits&amp;style=big"
+        id="visitorCounterImage"
         alt="ওয়েবসাইট ভিজিট সংখ্যা"
         loading="eager"
         referrerpolicy="no-referrer"
@@ -97,6 +97,11 @@
 <script>
 const galleryLightbox=document.getElementById('galleryLightbox');const galleryLightboxImage=document.getElementById('galleryLightboxImage');document.querySelectorAll('.gallery-grid img').forEach(img=>img.addEventListener('click',()=>{galleryLightboxImage.src=img.src;galleryLightboxImage.alt=img.alt;galleryLightbox.style.display='flex';}));document.getElementById('galleryClose').addEventListener('click',e=>{e.stopPropagation();galleryLightbox.style.display='none';galleryLightboxImage.src='';});galleryLightbox.addEventListener('click',()=>{galleryLightbox.style.display='none';galleryLightboxImage.src='';});document.addEventListener('keydown',e=>{if(e.key==='Escape'){galleryLightbox.style.display='none';galleryLightboxImage.src='';}});
 const menuBtn=document.getElementById('menuBtn');const nav=document.getElementById('nav');menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));document.getElementById('year').textContent=new Date().getFullYear();
+ // Load the counter once on every page visit; the unique query prevents browser caching.
+ const visitorCounterImage=document.getElementById('visitorCounterImage');
+ if(visitorCounterImage){
+   visitorCounterImage.src='https://counterapi.com/counter.svg?ns=smshuvo4299-sketch.github.io&action=view&key=jahangir-main-site&label=visits&style=big&t='+Date.now();
+ }
 const roles=['Entrepreneur & Proprietor','Computer Service Provider','Digital Service Professional','Technology Enthusiast'];let wi=0,ci=0,del=false;const typing=document.getElementById('typing');function type(){const word=roles[wi];typing.textContent=word.substring(0,ci);if(!del){ci++;if(ci>word.length){del=true;setTimeout(type,1100);return;}}else{ci--;if(ci<0){del=false;ci=0;wi=(wi+1)%roles.length;}}setTimeout(type,del?45:85);}type();
 document.getElementById('contactForm').addEventListener('submit',function(e){e.preventDefault();const d=new FormData(this);const to='allahrdan345@gmail.com';const subject=encodeURIComponent(d.get('subject'));const body=encodeURIComponent('Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\n\n'+d.get('message'));window.location.href='mailto:'+to+'?subject='+subject+'&body='+body;});
 </script>
