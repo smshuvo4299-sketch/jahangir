@@ -72,8 +72,15 @@
       <h2>ওয়েবসাইট ভিজিটর</h2>
       <p>আপনারা এখন পর্যন্ত কতবার আমাদের ওয়েবসাইট ভিজিট করেছেন</p>
     </div>
-    <div class="visitor-counter-widget">
-      <script src="https://visitorcount.online/counter.js" defer></script>
+    <div class="visitor-counter-widget" aria-live="polite">
+      <img
+        src="https://counterapi.com/counter.svg?ns=smshuvo4299-sketch.github.io&amp;action=view&amp;key=jahangir-main-site&amp;label=visits&amp;style=big"
+        alt="ওয়েবসাইট ভিজিট সংখ্যা"
+        loading="eager"
+        referrerpolicy="no-referrer"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+      >
+      <span class="visitor-counter-fallback" style="display:none">কাউন্টার সার্ভিসে সংযোগ হচ্ছে না</span>
     </div>
   </div>
 </section>
@@ -83,7 +90,7 @@
 .visitor-counter-icon{font-size:34px;line-height:1}
 .visitor-counter-card h2{font-size:21px;color:#fff;margin:0 0 3px}
 .visitor-counter-card p{font-size:12px;color:#bfc0ce;margin:0}
-.visitor-counter-widget{min-width:90px;min-height:28px;display:flex;align-items:center;justify-content:center}
+.visitor-counter-widget{min-width:110px;min-height:44px;display:flex;align-items:center;justify-content:center}.visitor-counter-widget img{display:block;width:190px;height:55px;object-fit:contain}.visitor-counter-fallback{font-size:14px;color:#ffd166;font-weight:600}
 @media(max-width:600px){.visitor-counter-section{padding:25px 5% 5px}.visitor-counter-card{padding:20px 14px;gap:10px}.visitor-counter-card h2{font-size:19px}.visitor-counter-card p{font-size:11px}}
 </style>
 <footer><a class="logo" href="#home">MD <span>JAHANGIR ALAM</span></a><p>© <span id="year"></span> MD JAHANGIR ALAM. All rights reserved.</p></footer>
